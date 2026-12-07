@@ -1,8 +1,8 @@
 # AUC-ratio competition model and estimated marginal means
-# Run after 1_FullDataImport_all_valid.R.
+# Run after START_import_comp_data.R.
 # Input: analysis_data_day_all_valid.rds (282 date-level observations).
 # Fits the mixed model and calculates contrasts for Figures 2 and 3.
-# Figure2.R and Figure3_plot_only_FINAL.R use the objects created here.
+# Figure2.R and Figure3.R use the objects created here.
 # No files are saved unless SAVE_TABLES or SAVE_MODEL_RDS is TRUE.
 
 suppressPackageStartupMessages({
@@ -41,7 +41,7 @@ input_found <- INPUT_CANDIDATES[file.exists(INPUT_CANDIDATES)]
 if (!length(input_found)) {
   stop(
     "Could not find analysis_data_day_all_valid.rds. ",
-    "Run the data import first."
+    "Run START_import_comp_data.R first."
   )
 }
 
@@ -713,19 +713,19 @@ print(overall_pairwise, row.names = FALSE, digits = 5)
 # 9. Figure 3: pooled contrasts
 
 # Each RFP species and competitor receives equal weight.
-# Positive estimates favour non-reduced species.
+# Negative estimates indicate lower competitive performance in reduced-genome species.
 
 fig3_weights <- list(
-  "4 non-reduced-genome species vs Bb/Bh" =
+  "Bb/Bh vs 4 non-reduced-genome species" =
     c(
-      Pf = 1/4, Pu = 1/4, Ps = 1/4,
-      Ba = 1/4, Bb = -1/2, Bh = -1/2
+      Pf = -1/4, Pu = -1/4, Ps = -1/4,
+      Ba = -1/4, Bb = 1/2, Bh = 1/2
     ),
   
-  "3 non-AA species vs Bb/Bh" =
+  "Bb/Bh vs 3 non-AA species" =
     c(
-      Pf = 1/3, Pu = 1/3, Ps = 1/3,
-      Ba = 0, Bb = -1/2, Bh = -1/2
+      Pf = -1/3, Pu = -1/3, Ps = -1/3,
+      Ba = 0, Bb = 1/2, Bh = 1/2
     )
 )
 
@@ -1074,7 +1074,7 @@ if (RUN_FIG3_SENSITIVITIES) {
       )
       
       weights_without_ba <-
-        fig3_weights[["3 non-AA species vs Bb/Bh"]]
+        fig3_weights[["Bb/Bh vs 3 non-AA species"]]
       
       weights_without_ba <- weights_without_ba[
         names(weights_without_ba) != "Ba"
@@ -1083,7 +1083,7 @@ if (RUN_FIG3_SENSITIVITIES) {
       fig3_no_ba_refit <- fig3_calculate(
         em_no_ba,
         weights_without_ba,
-        "3 non-AA vs Bb/Bh: model refitted without Ba"
+        "Bb/Bh vs 3 non-AA: model refitted without Ba"
       )
       
       cat("\nFIGURE 3: NO-BA MODEL REFIT\n")
