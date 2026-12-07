@@ -1,5 +1,6 @@
 # Figure 3: average competitive performance by genome group
-# Run after 02_Competition_model_and_EMMs_final.R in the same R session.
+# Run after stats_comp_AUC_EMMs.R in the same R session.
+# Contrasts are reduced-genome symbionts minus non-reduced species.
 # Uses the two pooled model contrasts and their Holm-adjusted p-values.
 
 suppressPackageStartupMessages(library(ggplot2))
@@ -8,7 +9,7 @@ SAVE_FIG3 <- FALSE
 OUTPUT_DIR <- file.path("outputs", "figures")
 
 if (!exists("pooled", inherits = TRUE)) {
-  stop("Run 02_Competition_model_and_EMMs_final.R first: 'pooled' is missing.")
+  stop("Run stats_comp_AUC_EMMs.R first: 'pooled' is missing.")
 }
 
 needed <- c("contrast", "estimate", "CI_lower", "CI_upper", "p_holm_2")
@@ -18,8 +19,8 @@ if (!all(needed %in% names(pooled))) {
 }
 
 expected <- c(
-  "4 non-reduced-genome species vs Bb/Bh",
-  "3 non-AA species vs Bb/Bh"
+  "Bb/Bh vs 4 non-reduced-genome species",
+  "Bb/Bh vs 3 non-AA species"
 )
 if (nrow(pooled) != 2L ||
     !identical(as.character(pooled$contrast), expected) ||
@@ -31,8 +32,8 @@ if (nrow(pooled) != 2L ||
 
 fig3_data <- pooled
 fig3_data$comparison_label <- c(
-  "All non-reduced-genome species\nvs reduced-genome symbionts",
-  "Non-AA species\nvs reduced-genome symbionts"
+  "Reduced-genome symbionts\nvs all non-reduced-genome species",
+  "Reduced-genome symbionts\nvs Non-AA species"
 )
 fig3_data$comparison_key <- c("Non-reduced", "Non-AA")
 fig3_data$y <- c(2, 1)
@@ -43,7 +44,7 @@ fig3_data$stars <- ifelse(
 )
 fig3_data$cap_low <- fig3_data$y - 0.07
 fig3_data$cap_high <- fig3_data$y + 0.07
-fig3_data$star_x <- fig3_data$CI_upper + c(0.014, 0.012)
+fig3_data$star_x <- fig3_data$CI_lower - c(0.014, 0.012)
 
 fill_values <- c("Non-reduced" = "#E4B41B", "Non-AA" = "#BEBEBE")
 
@@ -69,7 +70,7 @@ p_fig3 <- ggplot(fig3_data, aes(y = y)) +
   ) +
   geom_text(
     aes(x = star_x, label = stars),
-    hjust = 0, vjust = 0.5, fontface = "bold", size = 8.3, colour = "black"
+    hjust = 1, vjust = 0.5, fontface = "bold", size = 8.3, colour = "black"
   ) +
   scale_fill_manual(values = fill_values, guide = "none") +
   scale_y_continuous(
@@ -77,7 +78,7 @@ p_fig3 <- ggplot(fig3_data, aes(y = y)) +
     limits = c(0.45, 2.55), expand = c(0, 0)
   ) +
   scale_x_continuous(
-    limits = c(-0.06, 0.255), breaks = seq(-0.05, 0.25, by = 0.05),
+    limits = c(-0.29, 0.06), breaks = seq(-0.25, 0.05, by = 0.05),
     expand = expansion(mult = c(0, 0))
   ) +
   coord_cartesian(clip = "off") +
