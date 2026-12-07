@@ -1,4 +1,4 @@
-# Paraburkholderia competition
+# *Paraburkholderia* competition
 
 Data and R scripts accompanying:
 
