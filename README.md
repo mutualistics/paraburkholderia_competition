@@ -48,4 +48,4 @@ analysis scripts.
 
 ## Contact
 
-Calum J. Stephenson (c.j.stephenson@wustl.edu)
+Calum Stephenson (c.j.stephenson@wustl.edu)
